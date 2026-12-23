@@ -343,153 +343,78 @@
   };
 
   /* ==========================================================================
-     2. THU GỌN THANH TOPBAR TRÊN CÙNG CHO THOÁNG MẮT
-        - Gom 2 menu "Standard Text" và "Black on White" vào nút "⚙️ Hiển thị"
-        - Tinh giản thanh trượt Speed (Bỏ nhãn thừa & nút 1.0x trùng lặp)
-        - Rút gọn chữ "Candidate:" trên thanh tiêu đề
+     OFFICIAL IELTS ATLAS OPTIONS OVERLAY & TOPBAR CONTROLS (NO POLLING)
      ========================================================================== */
-  function compactExamTopbarLayout() {
-    const overlay = document.getElementById('insperaExamOverlay');
-    if (!overlay || overlay.style.display === 'none') return;
-
-    // 2.1. Tinh giản thanh kéo tốc độ Audio (chỉ giữ [Slider] + nhãn 1.0x có thể bấm để reset)
-    const speedWrap = overlay.querySelector('.audio-speed-slider-wrap');
-    if (speedWrap && !speedWrap.getAttribute('data-compacted')) {
-      speedWrap.setAttribute('data-compacted', '1');
-      const curVal = document.getElementById('listeningSpeedRangeInput')?.value || '1.0';
-      speedWrap.innerHTML = `
-        <span style="font-size:11px;" title="Kéo để chỉnh tốc độ nghe (0.5x - 2.0x)">⚡</span>
-        <input type="range" id="listeningSpeedRangeInput" min="0.5" max="2.0" step="0.05" value="${curVal}"
-          oninput="applyCustomListeningSpeed(this.value)">
-        <span id="listeningSpeedValueLabel" onclick="applyCustomListeningSpeed(1.0)" title="Bấm vào đây để đặt lại tốc độ chuẩn 1.0x">
-          ${parseFloat(curVal).toFixed(1)}x
-        </span>
-      `;
+  window.toggleExamOptionsOverlay = function(forceState) {
+    const overlay = document.getElementById('examOptionsOverlay');
+    const btn = document.getElementById('examOptionsBtn');
+    if (!overlay) return;
+    const shouldOpen = typeof forceState === 'boolean' ? forceState : !overlay.classList.contains('is-open');
+    overlay.classList.toggle('is-open', shouldOpen);
+    overlay.hidden = !shouldOpen;
+    if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    if (shouldOpen) {
+      const titleEl = document.getElementById('examOptionsTitle');
+      if (titleEl && titleEl.focus) titleEl.focus();
     }
+  };
 
-    // 2.2. Rút gọn chữ "Candidate: ..." để đỡ chiếm diện tích ngang
-    overlay.querySelectorAll('span, div').forEach(el => {
-      if (el.children.length === 0 && (el.textContent || '').includes('Candidate:')) {
-        el.textContent = el.textContent.replace('Candidate:', '👤').trim();
-        el.style.whiteSpace = 'nowrap';
-      }
+  window.selectExamFontOption = function(size) {
+    const sel = document.getElementById('examFontSizeSelect');
+    if (sel) sel.value = size;
+    if (typeof changeExamFontSize === 'function') changeExamFontSize(size);
+    document.querySelectorAll('#examFontOptGroup .ielts-opt-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-font') === size);
     });
+  };
 
-    // 2.3. Gom 2 thẻ <select> "Standard Text" và "Black on White" vào nút "⚙️ Hiển thị"
-    if (!document.getElementById('topbarDisplayGearWrap')) {
-      let fontSelect = null;
-      let contrastSelect = null;
+  window.selectExamThemeOption = function(theme) {
+    const sel = document.getElementById('examThemeSelect');
+    if (sel) sel.value = theme;
+    if (typeof changeExamTheme === 'function') changeExamTheme(theme);
+    document.querySelectorAll('#examThemeOptGroup .ielts-opt-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-theme') === theme);
+    });
+  };
 
-      overlay.querySelectorAll('select').forEach(sel => {
-        const txt = sel.textContent || '';
-        if (txt.includes('Standard Text') || txt.includes('Large Text')) fontSelect = sel;
-        if (txt.includes('Black on White') || txt.includes('White on Black') || txt.includes('Yellow on Black')) contrastSelect = sel;
-      });
+  window.clearAllExamHighlightsSafe = function() {
+    const workspace = document.getElementById('insperaSplitBox');
+    if (!workspace) return;
+    workspace.querySelectorAll('mark.inspera-hl-mark').forEach(mark => {
+      const parent = mark.parentNode;
+      if (!parent) return;
+      while (mark.firstChild) parent.insertBefore(mark.firstChild, mark);
+      parent.removeChild(mark);
+      parent.normalize();
+    });
+  };
 
-      if (fontSelect && contrastSelect && fontSelect.parentNode) {
-        const gearWrap = document.createElement('div');
-        gearWrap.id = 'topbarDisplayGearWrap';
-        gearWrap.className = 'topbar-display-gear-wrap';
-
-        gearWrap.innerHTML = `
-          <button type="button" class="topbar-gear-btn" onclick="document.getElementById('topbarGearPopover').classList.toggle('open')" title="Tùy chỉnh cỡ chữ & màu nền bài thi">
-            ⚙️ Hiển thị
-          </button>
-          <div id="topbarGearPopover" class="topbar-gear-popover">
-            <div id="gearFontSelectSlot">
-              <label>🔤 Cỡ chữ bài đọc (Text Size):</label>
-            </div>
-            <div id="gearContrastSelectSlot">
-              <label>🎨 Chế độ màu (Contrast):</label>
-            </div>
-          </div>
-        `;
-
-        fontSelect.parentNode.insertBefore(gearWrap, fontSelect);
-        gearWrap.querySelector('#gearFontSelectSlot').appendChild(fontSelect);
-        gearWrap.querySelector('#gearContrastSelectSlot').appendChild(contrastSelect);
+  document.addEventListener('keydown', function(ev) {
+    if (ev.key === 'Escape') {
+      const overlay = document.getElementById('examOptionsOverlay');
+      if (overlay && overlay.classList.contains('is-open')) {
+        window.toggleExamOptionsOverlay(false);
       }
-    }
-  }
-
-  // Đóng popover "⚙️ Hiển thị" khi bấm ra ngoài
-  document.addEventListener('click', function(ev) {
-    const gearWrap = document.getElementById('topbarDisplayGearWrap');
-    const pop = document.getElementById('topbarGearPopover');
-    if (gearWrap && pop && pop.classList.contains('open') && !gearWrap.contains(ev.target)) {
-      pop.classList.remove('open');
     }
   });
 
-  setInterval(compactExamTopbarLayout, 500);
-
-/* === MODULE PART 21 (Lines 17944-18011) === */
-function optimizeRealExamShellTopbar() {
-    const shell = document.getElementById('examShell');
-    if (!shell || shell.style.display === 'none') return;
-
-    // 1. Gom 2 thẻ <select id="examFontSizeSelect"> và <select id="examThemeSelect"> vào nút "⚙️ Hiển thị"
-    const fontSel = document.getElementById('examFontSizeSelect');
-    const themeSel = document.getElementById('examThemeSelect');
-
-    if (fontSel && themeSel && !document.getElementById('examDisplayGearContainer')) {
-      const rightControlsBox = fontSel.parentNode;
-      const gearContainer = document.createElement('div');
-      gearContainer.id = 'examDisplayGearContainer';
-      gearContainer.className = 'exam-display-gear-container';
-
-      gearContainer.innerHTML = `
-        <button type="button" class="exam-display-gear-btn" onclick="event.stopPropagation(); document.getElementById('examDisplayGearDropdown').classList.toggle('show')" title="Chỉnh cỡ chữ & màu nền">
-          ⚙️ Hiển thị
-        </button>
-        <div id="examDisplayGearDropdown" class="exam-display-gear-dropdown" onclick="event.stopPropagation()">
-          <div id="gearSlotFont">
-            <span class="gear-field-label">🔤 Cỡ chữ (Text Size):</span>
-          </div>
-          <div id="gearSlotTheme">
-            <span class="gear-field-label">🎨 Giao diện (Contrast):</span>
-          </div>
-        </div>
-      `;
-
-      rightControlsBox.insertBefore(gearContainer, fontSel);
-      gearContainer.querySelector('#gearSlotFont').appendChild(fontSel);
-      gearContainer.querySelector('#gearSlotTheme').appendChild(themeSel);
-    }
-
-    // 2. Rút gọn nhãn "Candidate: Tên" thành "👤 Tên" để không chiếm chỗ
+  function syncExamHeaderCleanState() {
     const candTag = document.getElementById('insperaCandidateTag');
     if (candTag && (candTag.textContent || '').includes('Candidate:')) {
-      candTag.textContent = candTag.textContent.replace('Candidate:', '👤').trim();
+      candTag.textContent = candTag.textContent.replace('Candidate:', '').trim();
     }
-
-    // 3. Rút gọn thanh trượt tốc độ Audio (Bỏ chữ "Speed:" dài dòng, bấm vào số 1.0x để reset)
-    const speedWrap = shell.querySelector('.audio-speed-slider-wrap');
-    if (speedWrap) {
-      const firstSpan = speedWrap.querySelector('span');
-      if (firstSpan && (firstSpan.textContent || '').includes('Speed')) {
-        firstSpan.innerHTML = '⚡';
-        firstSpan.title = 'Kéo để chỉnh tốc độ nghe (0.5x - 2.0x)';
-      }
-      const valLabel = document.getElementById('listeningSpeedValueLabel');
-      if (valLabel && !valLabel.getAttribute('data-reset-bound')) {
-        valLabel.setAttribute('data-reset-bound', '1');
-        valLabel.title = 'Bấm vào đây để đặt lại tốc độ chuẩn 1.0x';
-        valLabel.onclick = () => applyCustomListeningSpeed(1.0);
-      }
+    const reviewExitBtn = document.getElementById('btnReviewExitBottom');
+    if (reviewExitBtn) {
+      reviewExitBtn.style.display = (typeof isReviewMode !== 'undefined' && isReviewMode) ? 'inline-flex' : 'none';
+    }
+    const valLabel = document.getElementById('listeningSpeedValueLabel');
+    if (valLabel && !valLabel.getAttribute('data-reset-bound')) {
+      valLabel.setAttribute('data-reset-bound', '1');
+      valLabel.title = 'Bấm vào đây để đặt lại tốc độ chuẩn 1.0x';
+      valLabel.onclick = () => { if (typeof applyCustomListeningSpeed === 'function') applyCustomListeningSpeed(1.0); };
     }
   }
-
-  // Đóng menu "⚙️ Hiển thị" khi bấm ra ngoài
-  document.addEventListener('click', function() {
-    const dd = document.getElementById('examDisplayGearDropdown');
-    if (dd && dd.classList.contains('show')) {
-      dd.classList.remove('show');
-    }
-  });
-
-  // Tự động kích hoạt ngay khi mở bài thi Reading, Listening, Writing hoặc Review Mode
-  setInterval(optimizeRealExamShellTopbar, 350);
+  window.syncExamHeaderCleanState = syncExamHeaderCleanState;
 
 /* === MODULE PART 22 (Lines 18180-18404) === */
 /* ==========================================================================
@@ -743,18 +668,23 @@ function optimizeRealExamShellTopbar() {
     return groups;
   }
 
-  // Ghi đè buildFooterNav & updateFooterNav để chỉ bung dãy số của Part đang làm, các Part khác hiện "Part X  0 of 10"
+  // Ghi đè buildFooterNav & updateFooterNav theo chuẩn IELTS Atlas (Part đang làm bung dãy số, Part khác hiện "Part X  0 of N")
   buildFooterNav = function() {
     const container = document.getElementById('insperaFooterList');
     if (!container) return;
     if (activeExamType === 'writing') return;
 
+    if (typeof window.syncExamHeaderCleanState === 'function') window.syncExamHeaderCleanState();
+
     const btnBottom = document.getElementById('btnSubmitBottom');
-    if (btnBottom) btnBottom.innerHTML = '✓';
+    if (btnBottom && !btnBottom.querySelector('svg')) {
+      btnBottom.innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    }
 
     const grouped = getKeysGroupedByPart();
     const partNums = Object.keys(grouped).map(Number).sort((a, b) => a - b);
 
+    container.style.cssText = '';
     container.innerHTML = partNums.map(pNum => {
       const keysInPart = grouped[pNum] || [];
       const answeredCount = keysInPart.filter(k => Boolean(userAnswers[k] && String(userAnswers[k]).trim() !== '')).length;
@@ -770,8 +700,11 @@ function optimizeRealExamShellTopbar() {
       }
 
       return `
-        <div class="mate-footer-part-group" style="background:#f8fafc; border:1px solid #e2e8f0;">
-          <span class="mate-footer-part-title" style="margin-right:4px;">Part ${pNum}</span>
+        <div class="mate-footer-part-group is-active-part">
+          <div style="display:flex; flex-direction:column; justify-content:center; flex-shrink:0;">
+            <span class="mate-footer-part-title">Part ${pNum}</span>
+            <span class="mate-footer-part-count">${answeredCount} of ${keysInPart.length}</span>
+          </div>
           <div class="mate-footer-q-pills">
             ${keysInPart.map(k => {
               const num = k.replace('q', '');
@@ -780,7 +713,8 @@ function optimizeRealExamShellTopbar() {
               const isBm = (typeof bookmarkedQuestionKeys !== 'undefined' && bookmarkedQuestionKeys.has(k));
               let revCls = '';
               if (isReviewMode) {
-                revCls = isAnswerCorrect(k) ? 'correct' : 'incorrect';
+                if (!hasVal) revCls = 'review-unanswered';
+                else revCls = isAnswerCorrect(k) ? 'review-correct' : 'review-incorrect';
               }
               return `
                 <button type="button"
@@ -2715,8 +2649,8 @@ function forceRenderWritingFooterClean() {
     if (!hasWritingBox && activeExamType !== 'writing') return;
 
     activeExamType = 'writing';
+    if (typeof window.syncExamHeaderCleanState === 'function') window.syncExamHeaderCleanState();
 
-    // Ẩn thanh Part Tabs ở trên cùng
     const topTabs = document.getElementById('insperaPartTabs');
     if (topTabs) {
       topTabs.innerHTML = '';
@@ -2724,30 +2658,32 @@ function forceRenderWritingFooterClean() {
     }
 
     const footerLabel = document.getElementById('footerSectionLabel');
-    if (footerLabel) {
-      footerLabel.style.display = 'none';
-    }
+    if (footerLabel) footerLabel.style.display = 'none';
 
     const footerList = document.getElementById('insperaFooterList');
     if (!footerList) return;
 
+    const hasT1 = Boolean((activeExam && activeExam.task1 && String(activeExam.task1.prompt || '').trim()) || (window.mockSession && window.mockSession.active));
+    const hasT2 = Boolean((activeExam && activeExam.task2 && String(activeExam.task2.prompt || '').trim()) || (window.mockSession && window.mockSession.active));
     const w1Text = (writingAnswers && writingAnswers.task1) ? writingAnswers.task1.trim() : '';
     const w2Text = (writingAnswers && writingAnswers.task2) ? writingAnswers.task2.trim() : '';
     const currentEditor = document.getElementById('writingEditor');
     const liveText = currentEditor ? currentEditor.value.trim() : (activePartNum === 1 ? w1Text : w2Text);
     const currentWords = liveText ? liveText.split(/\s+/).length : 0;
 
-    footerList.style.cssText = 'display:flex !important; align-items:center !important; justify-content:space-between !important; width:100% !important; max-width:92% !important; gap:12px !important; overflow:visible !important; padding:0 8px !important;';
+    footerList.style.cssText = '';
     footerList.innerHTML = `
-      <button type="button" id="wfoot_1" class="writing-footer-pill ${activePartNum === 1 ? 'current' : ''} ${w1Text.length > 0 ? 'answered' : ''}" onclick="switchWritingTask(1)">
-        Part 1 (Task 1)
-      </button>
-      <button type="button" id="wfoot_2" class="writing-footer-pill ${activePartNum === 2 ? 'current' : ''} ${w2Text.length > 0 ? 'answered' : ''}" onclick="switchWritingTask(2)">
-        Part 2 (Task 2)
-      </button>
-      <span id="writingWordCountDisplay" style="font-weight:800; color:#111827; font-size:13px; background:#f3f4f6; padding:6px 14px; border-radius:6px; border:1px solid #d1d5db; white-space:nowrap;">
-        Word count: ${currentWords}
-      </span>
+      ${(hasT1 || (!hasT1 && !hasT2)) ? `
+        <button type="button" id="wfoot_1" class="writing-footer-pill ${activePartNum === 1 ? 'current' : ''} ${w1Text.length > 0 ? 'answered' : ''}" onclick="switchWritingTask(1)">
+          Part 1 <span style="font-size:12.5px; color:var(--ie-muted); font-weight:400;">Task 1</span>
+        </button>
+      ` : ''}
+      ${(hasT2 || (!hasT1 && !hasT2)) ? `
+        <button type="button" id="wfoot_2" class="writing-footer-pill ${activePartNum === 2 ? 'current' : ''} ${w2Text.length > 0 ? 'answered' : ''}" onclick="switchWritingTask(2)">
+          Part 2 <span style="font-size:12.5px; color:var(--ie-muted); font-weight:400;">Task 2</span>
+        </button>
+      ` : ''}
+      <span id="writingWordCountDisplay">Words: ${currentWords}</span>
     `;
   }
 
@@ -4796,21 +4732,20 @@ function formatSmartFeedbackHtml(rawText) {
         }
 
         if (!userVal) {
-          btn.style.setProperty('background-color', '#f1f5f9', 'important');
-          btn.style.setProperty('color', '#64748b', 'important');
-          btn.style.setProperty('border', '1.5px solid #cbd5e1', 'important');
-          btn.style.setProperty('border-top', '3px solid #94a3b8', 'important');
+          btn.style.setProperty('background-color', '#f2f2f2', 'important');
+          btn.style.setProperty('color', '#666666', 'important');
+          btn.style.setProperty('border', '2px solid #999999', 'important');
         } else if (isCorrect) {
-          btn.style.setProperty('background-color', '#dcfce7', 'important');
-          btn.style.setProperty('color', '#15803d', 'important');
-          btn.style.setProperty('border', '1.5px solid #16a34a', 'important');
-          btn.style.setProperty('border-top', '3px solid #16a34a', 'important');
+          btn.style.setProperty('background-color', '#eaf5ec', 'important');
+          btn.style.setProperty('color', '#174e28', 'important');
+          btn.style.setProperty('border', '2px solid #237a3b', 'important');
         } else {
-          btn.style.setProperty('background-color', '#fee2e2', 'important');
-          btn.style.setProperty('color', '#b91c1c', 'important');
-          btn.style.setProperty('border', '1.5px solid #dc2626', 'important');
-          btn.style.setProperty('border-top', '3px solid #dc2626', 'important');
+          btn.style.setProperty('background-color', '#fbeaea', 'important');
+          btn.style.setProperty('color', '#7c1d18', 'important');
+          btn.style.setProperty('border', '2px solid #b3261e', 'important');
         }
+        var revExitBtn = document.getElementById('btnReviewExitBottom');
+        if (revExitBtn) revExitBtn.style.display = 'inline-flex';
 
         btn.onclick = function(e) {
           e.stopPropagation();
@@ -5462,4 +5397,424 @@ function formatSmartFeedbackHtml(rawText) {
     }
   `;
   document.head.appendChild(hlStyle);
+})();
+
+/* ============================================================================
+   HOME SHOWCASE: ĐỀ MỚI THI & FORECAST (TEACHER-CURATED + WRITING FORECAST)
+   ============================================================================ */
+(function() {
+  const FC_STORAGE_KEY = 'AMURO_FORECAST_SHOWCASE_V1';
+  let forecastConfig = { configured: false, items: [], updatedAt: 0 };
+  let activeHomeForecastSkill = 'all';
+  let activeHomeForecastTag = 'all';
+  let mgrDraftMap = {}; // key: "skill::id" -> { skill, id, tag }
+  let mgrActiveSkillTab = 'all';
+
+  try {
+    const raw = localStorage.getItem(FC_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.items)) {
+        forecastConfig = {
+          configured: Boolean(parsed.configured),
+          items: parsed.items,
+          updatedAt: parsed.updatedAt || 0
+        };
+      }
+    }
+  } catch (e) {}
+
+  function getActiveFsSafe() {
+    if (typeof getActiveFirestore === 'function') return getActiveFirestore();
+    if (typeof CLOUD_DB !== 'undefined' && CLOUD_DB) return CLOUD_DB;
+    if (typeof firebase !== 'undefined' && firebase.firestore) {
+      try { return firebase.firestore(); } catch (e) {}
+    }
+    return null;
+  }
+
+  function escapeFcHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getWritingFormatBadge(ex) {
+    const hasT1 = Boolean(ex && ex.task1 && String(ex.task1.prompt || '').trim());
+    const hasT2 = Boolean(ex && ex.task2 && String(ex.task2.prompt || '').trim());
+    if (hasT1 && hasT2) return 'Full Writing (T1 & T2)';
+    if (hasT1) return 'Task 1';
+    if (hasT2) return 'Task 2';
+    return 'Writing';
+  }
+
+  function getAllVisibleExamsPool() {
+    const vis = (typeof getVisibleExams === 'function') ? getVisibleExams : (arr => arr || []);
+    const rList = vis((typeof db !== 'undefined' && db.readingExams) ? db.readingExams : []).map(e => ({
+      ...e,
+      skill: 'reading',
+      skillLabel: '📖 Reading',
+      subMeta: `${e.duration || 60} mins${e.topic ? ' • ' + e.topic : ''}`
+    }));
+    const lList = vis((typeof db !== 'undefined' && db.listeningExams) ? db.listeningExams : []).map(e => ({
+      ...e,
+      skill: 'listening',
+      skillLabel: '🎧 Listening',
+      subMeta: `${e.duration || 30} mins${e.topic ? ' • ' + e.topic : ''}`
+    }));
+    const wList = vis((typeof db !== 'undefined' && db.writingExams) ? db.writingExams : []).map(e => ({
+      ...e,
+      skill: 'writing',
+      skillLabel: '✍️ Writing Forecast',
+      subMeta: `${getWritingFormatBadge(e)} • ${e.duration || 60} mins${e.topic ? ' • ' + e.topic : ''}`
+    }));
+    return { rList, lList, wList, all: [...rList, ...lList, ...wList] };
+  }
+
+  function getExamTsSafe(ex) {
+    if (typeof getExamTimestamp === 'function') return getExamTimestamp(ex);
+    return Number(ex.createdAt || ex.updatedAt || 0);
+  }
+
+  function resolveShowcaseExams() {
+    const pool = getAllVisibleExamsPool();
+    const byKey = new Map();
+    pool.all.forEach(ex => byKey.set(`${ex.skill}::${ex.id}`, ex));
+
+    if (forecastConfig.configured) {
+      const resolved = [];
+      (forecastConfig.items || []).forEach(entry => {
+        if (!entry || !entry.id || !entry.skill) return;
+        const found = byKey.get(`${entry.skill}::${entry.id}`);
+        if (found) {
+          resolved.push({
+            ...found,
+            forecastTag: entry.tag === 'recent' ? 'recent' : 'forecast'
+          });
+        }
+      });
+      return resolved;
+    }
+
+    // Chưa cấu hình thủ công: hiển thị sẵn 12 đề mới nhất chia đều Reading, Listening và Writing Forecast
+    const pickTop = (arr, limit, tag) =>
+      arr.slice().sort((a, b) => getExamTsSafe(b) - getExamTsSafe(a)).slice(0, limit).map(ex => ({
+        ...ex,
+        forecastTag: tag
+      }));
+
+    return [
+      ...pickTop(pool.rList, 4, 'recent'),
+      ...pickTop(pool.lList, 4, 'recent'),
+      ...pickTop(pool.wList, 4, 'forecast')
+    ];
+  }
+
+  window.setHomeForecastSkillFilter = function(skill) {
+    activeHomeForecastSkill = skill || 'all';
+    window.renderHomeForecastShowcase();
+  };
+
+  window.setHomeForecastTagFilter = function(tag) {
+    activeHomeForecastTag = (activeHomeForecastTag === tag) ? 'all' : tag;
+    window.renderHomeForecastShowcase();
+  };
+
+  window.renderHomeForecastShowcase = function() {
+    if (typeof activeUser === 'undefined' || !activeUser) return;
+    const homeTab = document.getElementById('tab-home');
+    if (!homeTab) return;
+
+    let showcaseBox = document.getElementById('homeHotNewShowcaseBox');
+    if (!showcaseBox) {
+      showcaseBox = document.createElement('div');
+      showcaseBox.id = 'homeHotNewShowcaseBox';
+      const topGoal = document.getElementById('homeDailyGoalAndHomeworkContainer');
+      const heroBanner = homeTab.querySelector('.home-hero-banner');
+      if (topGoal) topGoal.insertAdjacentElement('afterend', showcaseBox);
+      else if (heroBanner) heroBanner.insertAdjacentElement('afterend', showcaseBox);
+      else homeTab.insertBefore(showcaseBox, homeTab.firstChild);
+    }
+
+    const isTeacher = activeUser.role === 'teacher';
+    const items = resolveShowcaseExams();
+
+    const countAll = items.length;
+    const countR = items.filter(x => x.skill === 'reading').length;
+    const countL = items.filter(x => x.skill === 'listening').length;
+    const countW = items.filter(x => x.skill === 'writing').length;
+
+    let filtered = items;
+    if (activeHomeForecastSkill !== 'all') {
+      filtered = filtered.filter(x => x.skill === activeHomeForecastSkill);
+    }
+    if (activeHomeForecastTag !== 'all') {
+      filtered = filtered.filter(x => x.forecastTag === activeHomeForecastTag);
+    }
+
+    const emptyMsg = !forecastConfig.configured && !items.length
+      ? 'Chưa có đề thi nào trong thư viện.'
+      : (forecastConfig.configured && !items.length
+        ? (isTeacher
+          ? 'Chưa có đề nào được chọn. Bấm <b>⚙️ Chọn Đề Hiển Thị</b> để chọn các đề Mới Thi / Forecast muốn hiện lên trang chủ.'
+          : 'Giáo viên chưa ghim đề Mới Thi / Forecast nào.')
+        : 'Không có đề nào khớp bộ lọc đang chọn.');
+
+    showcaseBox.innerHTML = `
+      <div class="forecast-showcase-box">
+        <div class="forecast-showcase-head">
+          <div>
+            <div class="forecast-showcase-title">
+              <span>📌 Đề Mới Thi &amp; Forecast</span>
+              <span style="font-size:12px; font-weight:700; color:#5c7065; background:#eef2eb; padding:2px 9px; border-radius:999px;">${countAll} đề</span>
+            </div>
+            <div style="font-size:12px; color:#5c7065; margin-top:3px;">
+              ${!forecastConfig.configured && isTeacher
+                ? 'Đang hiển thị tạm các đề mới nhất — bấm <b>Chọn Đề Hiển Thị</b> để chọn đúng các đề Mới Thi / Forecast anh muốn hiện.'
+                : 'Tổng hợp đề mới thi gần đây và bộ Forecast trọng tâm (Reading, Listening &amp; Writing).'}
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${isTeacher ? `
+              <button type="button" class="btn btn-emerald" style="padding:7px 14px; font-size:12.5px;" onclick="openForecastManagerModal()">
+                ⚙️ Chọn Đề Hiển Thị (${forecastConfig.configured ? forecastConfig.items.length : 'Tự động'})
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="forecast-filter-bar">
+          <button type="button" class="forecast-filter-pill ${activeHomeForecastSkill === 'all' ? 'active' : ''}" onclick="setHomeForecastSkillFilter('all')">Tất cả (${countAll})</button>
+          <button type="button" class="forecast-filter-pill ${activeHomeForecastSkill === 'reading' ? 'active' : ''}" onclick="setHomeForecastSkillFilter('reading')">📖 Reading (${countR})</button>
+          <button type="button" class="forecast-filter-pill ${activeHomeForecastSkill === 'listening' ? 'active' : ''}" onclick="setHomeForecastSkillFilter('listening')">🎧 Listening (${countL})</button>
+          <button type="button" class="forecast-filter-pill ${activeHomeForecastSkill === 'writing' ? 'active' : ''}" onclick="setHomeForecastSkillFilter('writing')">✍️ Writing Forecast (${countW})</button>
+          <span style="width:1px; height:18px; background:#d8e0d5; margin:0 2px;"></span>
+          <button type="button" class="forecast-filter-pill ${activeHomeForecastTag === 'forecast' ? 'active' : ''}" onclick="setHomeForecastTagFilter('forecast')">🔥 Chỉ Forecast</button>
+          <button type="button" class="forecast-filter-pill ${activeHomeForecastTag === 'recent' ? 'active' : ''}" onclick="setHomeForecastTagFilter('recent')">🆕 Chỉ Mới Thi</button>
+        </div>
+
+        ${!filtered.length ? `
+          <div style="text-align:center; padding:26px 16px; background:#f4f5f0; border:1px dashed #cfd8cb; border-radius:12px; color:#5c7065; font-size:13px;">
+            ${emptyMsg}
+          </div>
+        ` : `
+          <div class="forecast-cards-grid">
+            ${filtered.map(ex => {
+              const lastSub = (typeof getLatestUserSubmissionForExam === 'function')
+                ? getLatestUserSubmissionForExam(ex.id, ex.title)
+                : null;
+              const isRecent = ex.forecastTag === 'recent';
+              return `
+                <div class="forecast-exam-card">
+                  <div>
+                    <div class="forecast-card-top">
+                      <span class="forecast-skill-chip ${ex.skill}">${ex.skillLabel}</span>
+                      <span class="forecast-tag-chip ${isRecent ? 'recent' : 'forecast'}">${isRecent ? '🆕 MỚI THI' : '🔥 FORECAST'}</span>
+                    </div>
+                    <div class="forecast-card-title" title="${escapeFcHtml(ex.title)}">${escapeFcHtml(ex.title)}</div>
+                    <div class="forecast-card-meta">${escapeFcHtml(ex.subMeta)}</div>
+                    ${lastSub ? `<div style="margin-top:6px; font-size:11.5px; font-weight:800; color:#2d4a3e;">✓ Đã làm: ${escapeFcHtml(lastSub.score)} (${escapeFcHtml(lastSub.band)})</div>` : ''}
+                  </div>
+                  <button type="button" class="btn btn-emerald" style="width:100%; padding:7px 12px; font-size:12.5px;" onclick="openModeSelectBeforeLaunch('${ex.skill}', '${ex.id}')">
+                    ⚡ Làm Bài Ngay
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+    `;
+  };
+
+  /* ---------------- TEACHER FORECAST MANAGER MODAL ---------------- */
+  window.openForecastManagerModal = function() {
+    if (typeof activeUser === 'undefined' || !activeUser || activeUser.role !== 'teacher') return;
+    mgrDraftMap = {};
+    if (forecastConfig.configured) {
+      (forecastConfig.items || []).forEach(it => {
+        if (it && it.skill && it.id) {
+          mgrDraftMap[`${it.skill}::${it.id}`] = {
+            skill: it.skill,
+            id: it.id,
+            tag: it.tag === 'recent' ? 'recent' : 'forecast'
+          };
+        }
+      });
+    }
+    mgrActiveSkillTab = 'all';
+    const searchEl = document.getElementById('fcMgrSearchInput');
+    if (searchEl) searchEl.value = '';
+    updateMgrTabButtons();
+    window.renderForecastManagerList();
+    if (typeof openModal === 'function') openModal('forecastManagerModal');
+    else {
+      const m = document.getElementById('forecastManagerModal');
+      if (m) m.style.display = 'flex';
+    }
+  };
+
+  function updateMgrTabButtons() {
+    document.querySelectorAll('#fcMgrSkillTabs .fc-mgr-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-skill') === mgrActiveSkillTab);
+    });
+    const cnt = Object.keys(mgrDraftMap).length;
+    const cntEl = document.getElementById('fcMgrSelectedCount');
+    if (cntEl) cntEl.textContent = String(cnt);
+    const sumEl = document.getElementById('fcMgrSummaryText');
+    if (sumEl) {
+      const vals = Object.values(mgrDraftMap);
+      const rC = vals.filter(v => v.skill === 'reading').length;
+      const lC = vals.filter(v => v.skill === 'listening').length;
+      const wC = vals.filter(v => v.skill === 'writing').length;
+      sumEl.textContent = `Đã chọn ${cnt} đề (Reading: ${rC} • Listening: ${lC} • Writing: ${wC})`;
+    }
+  }
+
+  window.setForecastMgrSkill = function(skillKey) {
+    mgrActiveSkillTab = skillKey || 'all';
+    updateMgrTabButtons();
+    window.renderForecastManagerList();
+  };
+
+  window.toggleForecastDraftItem = function(skill, id, checked) {
+    const key = `${skill}::${id}`;
+    if (checked) {
+      if (!mgrDraftMap[key]) {
+        mgrDraftMap[key] = { skill, id, tag: skill === 'writing' ? 'forecast' : 'recent' };
+      }
+    } else {
+      delete mgrDraftMap[key];
+    }
+    updateMgrTabButtons();
+    window.renderForecastManagerList();
+  };
+
+  window.changeForecastDraftTag = function(skill, id, newTag) {
+    const key = `${skill}::${id}`;
+    if (!mgrDraftMap[key]) {
+      mgrDraftMap[key] = { skill, id, tag: newTag === 'recent' ? 'recent' : 'forecast' };
+    } else {
+      mgrDraftMap[key].tag = newTag === 'recent' ? 'recent' : 'forecast';
+    }
+    updateMgrTabButtons();
+  };
+
+  window.clearAllForecastSelection = function() {
+    mgrDraftMap = {};
+    updateMgrTabButtons();
+    window.renderForecastManagerList();
+  };
+
+  window.renderForecastManagerList = function() {
+    const container = document.getElementById('fcMgrListContainer');
+    if (!container) return;
+    const pool = getAllVisibleExamsPool();
+    const query = (document.getElementById('fcMgrSearchInput')?.value || '').trim().toLowerCase();
+
+    let list = pool.all.slice().sort((a, b) => getExamTsSafe(b) - getExamTsSafe(a));
+    if (mgrActiveSkillTab === 'selected') {
+      list = list.filter(ex => Boolean(mgrDraftMap[`${ex.skill}::${ex.id}`]));
+    } else if (mgrActiveSkillTab !== 'all') {
+      list = list.filter(ex => ex.skill === mgrActiveSkillTab);
+    }
+
+    if (query) {
+      list = list.filter(ex =>
+        String(ex.title || '').toLowerCase().includes(query) ||
+        String(ex.topic || '').toLowerCase().includes(query) ||
+        String(ex.subMeta || '').toLowerCase().includes(query)
+      );
+    }
+
+    updateMgrTabButtons();
+
+    if (!list.length) {
+      container.innerHTML = `<div style="text-align:center; padding:28px; color:#64748b; font-size:13px;">Không tìm thấy đề phù hợp.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map(ex => {
+      const key = `${ex.skill}::${ex.id}`;
+      const picked = mgrDraftMap[key];
+      const checked = Boolean(picked);
+      const curTag = picked ? picked.tag : (ex.skill === 'writing' ? 'forecast' : 'recent');
+      return `
+        <div class="fc-mgr-row ${checked ? 'is-checked' : ''}">
+          <label>
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleForecastDraftItem('${ex.skill}', '${ex.id}', this.checked)">
+            <span class="forecast-skill-chip ${ex.skill}" style="flex-shrink:0;">${ex.skillLabel}</span>
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:800; font-size:13.5px; color:#1f2e27; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeFcHtml(ex.title)}</div>
+              <div style="font-size:11.5px; color:#5c7065;">${escapeFcHtml(ex.subMeta)}</div>
+            </div>
+          </label>
+          <select class="fc-mgr-tag-select" onchange="changeForecastDraftTag('${ex.skill}', '${ex.id}', this.value)" title="Nhãn hiển thị trên trang chủ">
+            <option value="forecast" ${curTag === 'forecast' ? 'selected' : ''}>🔥 Forecast</option>
+            <option value="recent" ${curTag === 'recent' ? 'selected' : ''}>🆕 Mới Thi</option>
+          </select>
+        </div>
+      `;
+    }).join('');
+  };
+
+  window.saveForecastManagerSelection = async function() {
+    const items = Object.values(mgrDraftMap);
+    forecastConfig = {
+      configured: true,
+      items,
+      updatedAt: Date.now()
+    };
+    try {
+      localStorage.setItem(FC_STORAGE_KEY, JSON.stringify(forecastConfig));
+    } catch (e) {}
+
+    const fs = getActiveFsSafe();
+    if (fs) {
+      try {
+        await fs.collection('suite_meta').doc('forecast_showcase').set(forecastConfig, { merge: true });
+      } catch (e) {
+        console.warn('Forecast cloud save skipped:', e);
+      }
+    }
+
+    if (typeof closeModal === 'function') closeModal('forecastManagerModal');
+    else {
+      const m = document.getElementById('forecastManagerModal');
+      if (m) m.style.display = 'none';
+    }
+    window.renderHomeForecastShowcase();
+  };
+
+  // Tải cấu hình Forecast từ Firebase 1 lần duy nhất khi mở trang (siêu nhẹ, chuẩn Zero-Quota)
+  window.addEventListener('load', function() {
+    const fs = getActiveFsSafe();
+    if (fs) {
+      fs.collection('suite_meta').doc('forecast_showcase').get().then(doc => {
+        if (doc && doc.exists) {
+          const data = doc.data() || {};
+          if (Array.isArray(data.items)) {
+            forecastConfig = {
+              configured: Boolean(data.configured),
+              items: data.items,
+              updatedAt: data.updatedAt || Date.now()
+            };
+            try { localStorage.setItem(FC_STORAGE_KEY, JSON.stringify(forecastConfig)); } catch (e) {}
+            window.renderHomeForecastShowcase();
+          }
+        }
+      }).catch(() => {});
+    }
+  });
+
+  // Đảm bảo luôn render Forecast Showcase khi Home cập nhật
+  if (typeof renderHomeTab === 'function') {
+    const _fcOrigRenderHome = renderHomeTab;
+    renderHomeTab = function() {
+      _fcOrigRenderHome();
+      window.renderHomeForecastShowcase();
+    };
+  }
 })();

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IELTS WITH AMURO - Official Computer-Delivered Testing</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d4a3e'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='900' font-size='28'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -3719,14 +3720,1255 @@
   display: none !important;
 }
 
-/* 4. Chuẩn hóa thanh Footer nhóm theo từng Part (Inspera Official Style) */
-.progress-container {
-  height: 54px !important;
-  background: #ffffff !important;
-  border-top: 1px solid #cbd5e1 !important;
-  padding: 0 18px !important;
+/* ============================================================================
+   IELTS ATLAS / OFFICIAL CD-IELTS PAPER UI (UNIFIED EXAM WORKSPACE)
+   ============================================================================ */
+#examShell {
+  --ie-header-h: 56px;
+  --ie-intro-h: 36px;
+  --ie-footer-h: 54px;
+  --ie-ink: #111111;
+  --ie-muted: #565656;
+  --ie-bg: #ffffff;
+  --ie-intro-bg: #f2f3ef;
+  --ie-line: #c9c9c9;
+  --ie-soft-line: #d8d8d5;
+  --ie-border-top: #e4e4e4;
+  --ie-accent: #418fc6;
+  --ie-focus: #1f6387;
+  --ie-focus-soft: rgba(31, 99, 135, 0.18);
+  --ie-hover: #f2f2f2;
+  --ie-submit-bg: #efefef;
+  --ie-submit-hover: #c3d8ec;
+  --ie-correct: #237a3b;
+  --ie-correct-bg: #eaf5ec;
+  --ie-incorrect: #b3261e;
+  --ie-incorrect-bg: #fbeaea;
+  --ie-unanswered: #666666;
+  --ie-unanswered-bg: #f2f2f2;
+  font-family: Arial, Helvetica, "Plus Jakarta Sans", sans-serif !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  flex-direction: column !important;
 }
 
+#examShell * {
+  font-family: Arial, Helvetica, sans-serif;
+}
+#examShell i.fas, #examShell i.far, #examShell i.fab {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+}
+
+/* 1. OFFICIAL TOP HEADER (56px, crisp white, red IELTS wordmark + stacked candidate/timer + right icon strip) */
+#examShell .inspera-top {
+  height: var(--ie-header-h) !important;
+  min-height: var(--ie-header-h) !important;
+  flex: 0 0 var(--ie-header-h) !important;
+  padding: 0 0 0 18px !important;
+  gap: 16px !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  border-bottom: 1px solid #c8c8c8 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  z-index: 30;
+}
+
+#examShell .inspera-top-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 28px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+
+#examShell .inspera-brand-logo {
+  font-size: 21px !important;
+  font-weight: 900 !important;
+  color: #e31b23 !important;
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif !important;
+  letter-spacing: -0.5px !important;
+  white-space: nowrap !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+#examShell .ielts-candidate-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+}
+
+#examShell .ielts-candidate-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  line-height: 18px;
+}
+
+#examShell #insperaCandidateTag {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--ie-ink) !important;
+  white-space: nowrap !important;
+}
+
+#examShell .ielts-title-sep {
+  color: #9ca3af;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+#examShell #insperaExamTitle {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--ie-muted) !important;
+  max-width: 320px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+#examShell .ielts-timer-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 16px;
+}
+
+#examShell #insperaTimer {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--ie-muted) !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  letter-spacing: 0 !important;
+}
+
+#examShell #insperaTimer.is-low {
+  color: #9c1d17 !important;
+  font-weight: 700 !important;
+}
+
+#examShell #btnPracticePauseToggle {
+  padding: 1px 8px !important;
+  height: 22px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--ie-line) !important;
+  border-radius: 3px !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  cursor: pointer;
+}
+#examShell #btnPracticePauseToggle:hover {
+  background: var(--ie-hover) !important;
+}
+
+#examShell .inspera-top-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#examShell #listeningAudioHeaderContainer {
+  align-items: center !important;
+  gap: 8px !important;
+  background: var(--ie-intro-bg) !important;
+  border: 1px solid var(--ie-line) !important;
+  border-radius: 3px !important;
+  padding: 3px 10px !important;
+  flex-wrap: nowrap !important;
+}
+
+#examShell .ielts-audio-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ie-ink);
+  white-space: nowrap;
+}
+
+#examShell #examAudioPlayer {
+  width: 270px !important;
+  height: 30px !important;
+}
+
+#examShell .inspera-top-right {
+  display: flex !important;
+  align-items: center !important;
+  align-self: stretch !important;
+  gap: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+#examShell #btnToggleTeacherMode {
+  height: 30px !important;
+  padding: 0 11px !important;
+  margin-right: 8px !important;
+  border: 1px solid var(--ie-line) !important;
+  border-radius: 3px !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+#examShell #btnToggleTeacherMode:hover {
+  background: var(--ie-hover) !important;
+}
+
+#examShell .ielts-header-status,
+#examShell .ielts-header-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: var(--ie-header-h);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #333333;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+#examShell .ielts-header-status {
+  cursor: default;
+  width: 50px;
+}
+
+#examShell .ielts-header-btn:hover {
+  background: rgba(0, 0, 0, 0.045);
+}
+
+#examShell .ielts-header-btn:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* 2. FULL-SCREEN OPTIONS OVERLAY (MATCHING IELTS ATLAS #settings-panel) */
+#examOptionsOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100100;
+  background: var(--ie-bg);
+  color: var(--ie-ink);
+  overflow: auto;
+  display: none;
+}
+#examOptionsOverlay.is-open {
+  display: block;
+}
+.ielts-options-header {
+  position: sticky;
+  top: 0;
+  height: 76px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 18px;
+  background: var(--ie-bg);
+  border-bottom: 1px solid var(--ie-border-top);
+}
+.ielts-options-header h2 {
+  grid-column: 2;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--ie-ink);
+}
+.ielts-options-close {
+  grid-column: 3;
+  justify-self: end;
+  width: 58px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ie-ink);
+  cursor: pointer;
+}
+.ielts-options-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+.ielts-options-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+.ielts-opt-section {
+  margin-bottom: 28px;
+}
+.ielts-opt-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ie-ink);
+  margin: 0 0 10px;
+}
+.ielts-opt-hint {
+  font-size: 13.5px;
+  color: var(--ie-muted);
+  margin: -4px 0 12px;
+  line-height: 1.5;
+}
+.ielts-opt-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ielts-opt-btn {
+  min-width: 112px;
+  padding: 10px 18px;
+  border: 1px solid #8f8f8f;
+  border-radius: 3px;
+  background: var(--ie-bg);
+  color: var(--ie-ink);
+  font-size: 14.5px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.ielts-opt-btn:hover {
+  background: var(--ie-hover);
+}
+.ielts-opt-btn.active {
+  border: 2px solid var(--ie-accent);
+  background: #eaf1f8;
+  color: #111111;
+  font-weight: 700;
+}
+.ielts-opt-btn.primary {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+  font-weight: 700;
+}
+.ielts-opt-btn.primary:hover {
+  background: #333333;
+}
+
+/* 3. FLUSH PART INTRO STRIP (36px, #f2f3ef, full-width edge to edge) */
+#examShell .inspera-instruction-banner {
+  height: var(--ie-intro-h) !important;
+  min-height: var(--ie-intro-h) !important;
+  flex: 0 0 var(--ie-intro-h) !important;
+  margin: 0 !important;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--ie-soft-line) !important;
+  border-radius: 0 !important;
+  background: var(--ie-intro-bg) !important;
+  color: var(--ie-ink) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 14.5px !important;
+}
+#examShell #insperaPartInstructionText {
+  color: var(--ie-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#examShell #insperaPartInstructionText b {
+  color: var(--ie-ink);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+/* 4. SPLIT WORKSPACE & PAPER PANES */
+#examShell .inspera-workspace {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  background: var(--ie-bg) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#examShell .passage-col,
+#examShell .questions-col {
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  padding: 26px 26px 120px 26px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  font-size: 16px;
+  line-height: 1.58 !important;
+  border: 0 !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.16) transparent;
+}
+
+#examShell .passage-col::-webkit-scrollbar,
+#examShell .questions-col::-webkit-scrollbar {
+  width: 6px;
+}
+#examShell .passage-col::-webkit-scrollbar-thumb,
+#examShell .questions-col::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 3px;
+}
+#examShell .passage-col::-webkit-scrollbar-track,
+#examShell .questions-col::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#examShell .passage-col p,
+#examShell .questions-col p {
+  line-height: 1.58;
+  margin: 0 0 13px;
+}
+
+#examShell .section-title {
+  font-size: 17.5px !important;
+  font-weight: 700 !important;
+  color: var(--ie-ink) !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Signature IELTS Atlas vertical splitter (2px #7f7f7f + 36x36 square ↔ handle) */
+#examShell .resizer-bar {
+  width: 2px !important;
+  min-width: 2px !important;
+  flex: 0 0 2px !important;
+  background: #7f7f7f !important;
+  border: 0 !important;
+  position: relative !important;
+  z-index: 12 !important;
+  cursor: col-resize !important;
+}
+#examShell .resizer-bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -7px;
+  width: 16px;
+}
+#examShell .resizer-bar::after {
+  content: "\2194" !important;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 36px !important;
+  height: 36px !important;
+  background: #f9f9f9 !important;
+  border: 2px solid #535353 !important;
+  border-radius: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  color: #535353 !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+#examShell .resizer-bar:hover {
+  background: #535353 !important;
+}
+
+/* Flat Paper Questions (No card chrome, no shadows) */
+#examShell .question-group {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 28px !important;
+}
+#examShell .question-group-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--ie-ink) !important;
+  margin: 0 0 6px !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+#examShell .question {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px 4px !important;
+  margin: 0 0 18px !important;
+}
+#examShell .question:focus-within {
+  background: transparent !important;
+  border: 0 !important;
+}
+#examShell .question-text {
+  font-size: 1em !important;
+  line-height: 1.55 !important;
+  color: var(--ie-ink) !important;
+  margin-bottom: 8px !important;
+}
+#examShell .options label,
+#examShell .radio-option,
+#examShell .tfng-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 6px;
+  margin: 0 0 6px;
+  border-radius: 0 !important;
+  cursor: pointer;
+  line-height: 1.48;
+  transition: background 0.1s;
+}
+#examShell .options label:hover {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+#examShell input[type="text"],
+#examShell .input-field.inline-input,
+#examShell select:not(#examFontSizeSelect):not(#examThemeSelect) {
+  min-width: 115px;
+  padding: 3px 8px !important;
+  border: 1px solid #858585 !important;
+  border-radius: 0 !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  font: inherit !important;
+  vertical-align: middle;
+}
+#examShell input[type="text"]:focus,
+#examShell .input-field.inline-input:focus,
+#examShell select:focus {
+  border-color: var(--ie-focus) !important;
+  box-shadow: 0 0 0 2px var(--ie-focus-soft) !important;
+  outline: none !important;
+}
+
+#examShell .drop-zone {
+  border: 1px dashed #8f8f8f !important;
+  border-radius: 0 !important;
+  background: #fafafa !important;
+  padding: 4px 10px !important;
+  min-height: 32px !important;
+  color: var(--ie-ink) !important;
+}
+#examShell .drop-zone.filled {
+  border-style: solid !important;
+  border-color: #6d6d6d !important;
+  background: #f2f2f2 !important;
+}
+#examShell .drag-item {
+  border: 1px solid #6d6d6d !important;
+  border-radius: 0 !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  padding: 5px 10px !important;
+  box-shadow: none !important;
+}
+#examShell .drag-item:hover {
+  background: var(--ie-hover) !important;
+}
+
+#examShell .questions-col {
+  overflow-x: auto !important;
+}
+#examShell table {
+  border-collapse: collapse;
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: auto;
+}
+#examShell table th {
+  background: #f2f2f2 !important;
+  border: 1px solid var(--ie-line) !important;
+  color: var(--ie-ink) !important;
+  padding: 6px 6px !important;
+  font-size: 0.92em;
+}
+#examShell table td {
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  border: 1px solid var(--ie-line) !important;
+  padding: 6px 6px !important;
+}
+
+#examShell #writingEditor {
+  border: 1px solid #858585 !important;
+  border-radius: 0 !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  padding: 16px !important;
+  line-height: 1.65 !important;
+}
+#examShell #writingEditor:focus {
+  border-color: var(--ie-focus) !important;
+  box-shadow: 0 0 0 2px var(--ie-focus-soft) !important;
+}
+
+/* 5. OFFICIAL IELTS FOOTER (54px, Part sections + question chips + full-height grey Submit square) */
+#examShell .progress-container {
+  height: var(--ie-footer-h) !important;
+  min-height: var(--ie-footer-h) !important;
+  flex: 0 0 var(--ie-footer-h) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: var(--ie-bg) !important;
+  border-top: 1px solid var(--ie-border-top) !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  z-index: 25 !important;
+}
+
+#examShell #insperaFooterList {
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+}
+#examShell #insperaFooterList::-webkit-scrollbar {
+  display: none;
+}
+
+/* Part sections matching reading-practice-unified.html .part-nav-section */
+#examShell .mate-footer-part-group {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  padding: 0 16px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-right: 1px solid var(--ie-border-top) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  gap: 14px !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s;
+}
+#examShell .mate-footer-part-group:not(.is-active-part) {
+  justify-content: center !important;
+  gap: 14px !important;
+}
+#examShell .mate-footer-part-group:not(.is-active-part):hover {
+  background: #efefef !important;
+}
+#examShell .mate-footer-part-group.is-active-part {
+  flex: 2.2 1 auto !important;
+  justify-content: flex-start !important;
+  background: var(--ie-bg) !important;
+  cursor: default;
+}
+#examShell .mate-footer-part-group.is-active-part::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 96px;
+  height: 3px;
+  background: #d7d7d7;
+}
+
+#examShell .mate-footer-part-title {
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--ie-ink) !important;
+}
+#examShell .mate-footer-part-group.is-active-part .mate-footer-part-title {
+  font-weight: 700 !important;
+}
+#examShell .mate-footer-part-count {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--ie-muted) !important;
+}
+
+#examShell .mate-footer-q-pills {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#examShell .mate-footer-q-pills::-webkit-scrollbar {
+  display: none;
+}
+
+/* Numbered question chips matching .q-item in reading-practice-unified.html */
+#examShell .progress-item {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 24px !important;
+  width: auto !important;
+  height: 28px !important;
+  padding: 2px 5px !important;
+  border: 2px solid transparent !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: #333333 !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  overflow: visible !important;
+}
+#examShell .progress-item:hover {
+  border-color: #999999 !important;
+  background: #f5f5f5 !important;
+}
+#examShell .progress-item.answered {
+  font-weight: 700 !important;
+  color: var(--ie-ink) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+#examShell .progress-item.answered::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 1px;
+  height: 2px;
+  background: #555555;
+}
+#examShell .progress-item.current {
+  border: 2px solid var(--ie-accent) !important;
+  background: var(--ie-bg) !important;
+  color: var(--ie-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+#examShell .progress-item.bookmarked-pill::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 8px 8px 0;
+  border-color: transparent #d97706 transparent transparent;
+}
+#examShell .progress-item.correct,
+#examShell .progress-item.review-correct {
+  border: 2px solid var(--ie-correct) !important;
+  background: var(--ie-correct-bg) !important;
+  color: #174e28 !important;
+  font-weight: 700 !important;
+}
+#examShell .progress-item.incorrect,
+#examShell .progress-item.review-incorrect {
+  border: 2px solid var(--ie-incorrect) !important;
+  background: var(--ie-incorrect-bg) !important;
+  color: #7c1d18 !important;
+  font-weight: 700 !important;
+}
+#examShell .progress-item.review-unanswered {
+  border: 2px solid #999999 !important;
+  background: var(--ie-unanswered-bg) !important;
+  color: var(--ie-unanswered) !important;
+}
+
+/* Writing Footer Tabs matching official CD-IELTS */
+#examShell .writing-footer-pill {
+  flex: 1 1 0 !important;
+  height: 100% !important;
+  border: 0 !important;
+  border-right: 1px solid var(--ie-border-top) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ie-ink) !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  padding: 0 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  cursor: pointer;
+  position: relative;
+}
+#examShell .writing-footer-pill:hover {
+  background: #efefef !important;
+}
+#examShell .writing-footer-pill.current {
+  font-weight: 700 !important;
+  background: var(--ie-bg) !important;
+}
+#examShell .writing-footer-pill.current::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--ie-accent);
+}
+#examShell #writingWordCountDisplay {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 18px !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--ie-muted) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+/* Footer right controls: Review Exit + Signature 76.8px flat grey checkmark Submit square */
+#examShell .ielts-footer-right {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+#examShell .ielts-footer-exit-btn {
+  align-self: center;
+  height: 33px;
+  margin: 0 12px;
+  padding: 0 14px;
+  border: 1px solid #8f8f8f;
+  border-radius: 3px;
+  background: var(--ie-bg);
+  color: var(--ie-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#examShell .ielts-footer-exit-btn:hover {
+  background: var(--ie-hover);
+}
+
+#examShell #btnSubmitBottom.ielts-submit-square-btn {
+  display: grid !important;
+  place-items: center !important;
+  width: 76px !important;
+  min-width: 76px !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-left: 1px solid var(--ie-border-top) !important;
+  border-radius: 0 !important;
+  background: var(--ie-submit-bg) !important;
+  color: #535353 !important;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+#examShell #btnSubmitBottom.ielts-submit-square-btn:hover {
+  background: var(--ie-submit-hover) !important;
+  color: #111111 !important;
+}
+
+/* 6. FLOATING PREV / NEXT ARROWS (IELTS ATLAS .floating-nav-box) */
+.mate-floating-prev-next {
+  right: 26px !important;
+  bottom: 70px !important;
+  gap: 3px !important;
+}
+#examShell[style*="flex"] ~ #matePrevNextBox {
+  display: flex !important;
+}
+.mate-nav-arrow-btn {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 3px !important;
+  background: #535353 !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+.mate-nav-arrow-btn.next-dark {
+  background: #000000 !important;
+}
+.mate-nav-arrow-btn:hover {
+  opacity: 0.88 !important;
+  transform: none !important;
+}
+
+/* 7. SELECTION HIGHLIGHT POPOVER (#insperaHlPopup matching IELTS Atlas #selbar) */
+#insperaHlPopup {
+  border: 1px solid #737373 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+#insperaHlPopup .inspera-pop-btn {
+  min-width: 60px !important;
+  height: 48px !important;
+  padding: 6px 12px !important;
+  border-radius: 0 !important;
+  color: #333333 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+#insperaHlPopup .inspera-pop-btn:hover {
+  background: #f2f2f2 !important;
+}
+
+/* 8. CONTRAST THEMES (WHITE ON BLACK & YELLOW ON BLACK) */
+#examShell.theme-dark {
+  --ie-ink: #f2f2f2;
+  --ie-muted: #b8b8b8;
+  --ie-bg: #14181d;
+  --ie-intro-bg: #1c2128;
+  --ie-line: #4a4a4a;
+  --ie-soft-line: #333b44;
+  --ie-border-top: #333b44;
+  --ie-hover: #262c34;
+  --ie-submit-bg: #2b323a;
+  --ie-submit-hover: #3a4855;
+  --ie-correct-bg: rgba(35, 122, 59, 0.24);
+  --ie-incorrect-bg: rgba(179, 38, 30, 0.24);
+}
+#examShell.theme-dark .ielts-header-status,
+#examShell.theme-dark .ielts-header-btn,
+#examShell.theme-dark .progress-item,
+#examShell.theme-dark #btnSubmitBottom.ielts-submit-square-btn {
+  color: #e9e9e9 !important;
+}
+#examShell.theme-dark .inspera-top {
+  border-bottom-color: #333b44 !important;
+}
+#examShell.theme-dark .progress-item.answered::before {
+  background: #d0d0d0;
+}
+#examShell.theme-dark .mate-footer-part-group:not(.is-active-part):hover {
+  background: #222831 !important;
+}
+#examShell.theme-dark .resizer-bar::after {
+  background: #1c2128 !important;
+  border-color: #6b7280 !important;
+  color: #e5e7eb !important;
+}
+#examShell.theme-dark .ielts-opt-btn.active {
+  background: #1e3346;
+  color: #f2f2f2;
+}
+#examShell.theme-dark table th {
+  background: #262c34 !important;
+  color: #f2f2f2 !important;
+}
+#examShell.theme-dark table td,
+#examShell.theme-dark table tr {
+  background: #14181d !important;
+  color: #f2f2f2 !important;
+  border-color: #4a4a4a !important;
+}
+#examShell.theme-dark .passage-col div[style*="background"],
+#examShell.theme-dark .questions-col div[style*="background"] {
+  background: #1c2128 !important;
+  color: #f2f2f2 !important;
+  border-color: #4a4a4a !important;
+}
+#examShell.theme-dark .drop-zone {
+  background: #1c2128 !important;
+  border-color: #6a6a6a !important;
+}
+
+#examShell.theme-yellow {
+  --ie-ink: #fde047;
+  --ie-muted: #eab308;
+  --ie-bg: #000000;
+  --ie-intro-bg: #111111;
+  --ie-line: #ca8a04;
+  --ie-soft-line: #854d0e;
+  --ie-border-top: #854d0e;
+  --ie-hover: #1f1b08;
+  --ie-submit-bg: #1a1705;
+  --ie-submit-hover: #3b310a;
+}
+#examShell.theme-yellow .ielts-header-status,
+#examShell.theme-yellow .ielts-header-btn,
+#examShell.theme-yellow .progress-item,
+#examShell.theme-yellow #btnSubmitBottom.ielts-submit-square-btn {
+  color: #fde047 !important;
+}
+#examShell.theme-yellow .inspera-top {
+  border-bottom-color: #854d0e !important;
+}
+#examShell.theme-yellow .resizer-bar::after {
+  background: #111111 !important;
+  border-color: #eab308 !important;
+  color: #fde047 !important;
+}
+#examShell.theme-yellow .progress-item.answered::before {
+  background: #fde047;
+}
+#examShell.theme-yellow .ielts-opt-btn.active {
+  background: #2b2404;
+  color: #fde047;
+  border-color: #fde047;
+}
+#examShell.theme-yellow table th,
+#examShell.theme-yellow .drop-zone {
+  background: #111111 !important;
+  color: #fde047 !important;
+}
+#examShell.theme-yellow table td,
+#examShell.theme-yellow table tr,
+#examShell.theme-yellow .passage-col div[style*="background"],
+#examShell.theme-yellow .questions-col div[style*="background"] {
+  background: #000000 !important;
+  color: #fde047 !important;
+  border-color: #ca8a04 !important;
+}
+
+/* ============================================================================
+   HOME PAGE: ĐỀ MỚI THI & FORECAST (UNLIMITED CURATED EXAMS + WRITING FORECAST)
+   ============================================================================ */
+.forecast-showcase-box {
+  background: #fcfcfa;
+  border: 1px solid #d8e0d5;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(31, 46, 39, 0.04);
+}
+.forecast-showcase-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.forecast-showcase-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #1f2e27;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.forecast-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.forecast-filter-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #cfd8cb;
+  background: #f4f5f0;
+  color: #3f5248;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.forecast-filter-pill:hover {
+  background: #e7ece4;
+  color: #1f2e27;
+}
+.forecast-filter-pill.active {
+  background: #2d4a3e;
+  border-color: #2d4a3e;
+  color: #ffffff;
+}
+.forecast-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 13px;
+}
+.forecast-exam-card {
+  background: #ffffff;
+  border: 1px solid #dce3d9;
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.forecast-exam-card:hover {
+  border-color: #8fa899;
+  box-shadow: 0 8px 20px rgba(31, 46, 39, 0.06);
+  transform: translateY(-1px);
+}
+.forecast-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.forecast-skill-chip {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.forecast-skill-chip.reading { background: #e6efe9; color: #2d4a3e; }
+.forecast-skill-chip.listening { background: #e8eef5; color: #3b5978; }
+.forecast-skill-chip.writing { background: #f5ebe1; color: #8f5322; }
+
+.forecast-tag-chip {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+.forecast-tag-chip.forecast { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.forecast-tag-chip.recent { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+
+.forecast-card-title {
+  font-size: 13.8px;
+  font-weight: 800;
+  color: #1f2e27;
+  line-height: 1.42;
+  margin-bottom: 5px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.forecast-card-meta {
+  font-size: 11.8px;
+  color: #5c7065;
+  line-height: 1.4;
+}
+
+/* Forecast Manager Modal */
+.fc-mgr-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fc-mgr-tab {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfd8cb;
+  background: #f4f5f0;
+  color: #3f5248;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fc-mgr-tab.active {
+  background: #2d4a3e;
+  border-color: #2d4a3e;
+  color: #ffffff;
+}
+.fc-mgr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid #e2e8df;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: background 0.12s, border-color 0.12s;
+}
+.fc-mgr-row.is-checked {
+  background: #f0f6f2;
+  border-color: #7ca38f;
+}
+.fc-mgr-row label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  margin: 0;
+  text-transform: none;
+}
+.fc-mgr-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #2d4a3e;
+  flex-shrink: 0;
+}
+.fc-mgr-tag-select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #cfd8cb;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f2e27;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   DECLUTTERED DASHBOARD & CLEANUP OF REDUNDANT WIDGETS
+   ============================================================================ */
+/* Ẩn khung Chat nổi Study Lounge gây rối mắt */
+#loungeChatLauncher,
+#loungeChatWindow {
+  display: none !important;
+}
+
+/* Thu gọn Hero Banner trang chủ để nhường diện tích cho Đề Mới Thi & Forecast */
+.home-hero-banner {
+  padding: 16px 22px !important;
+  margin-bottom: 16px !important;
+}
+.home-hero-title {
+  font-size: 24px !important;
+  margin-bottom: 2px !important;
+}
+.home-hero-sub {
+  font-size: 13px !important;
+}
+
+/* Bỏ cột Live Study Feed trùng lặp với bảng Recent Submissions bên dưới */
+#homeSkillAnalyticsAndDrillRow.home-analytics-feed-grid {
+  display: block !important;
+}
+#homeSkillAnalyticsAndDrillRow.home-analytics-feed-grid > .card:nth-child(2) {
+  display: none !important;
+}
+
+/* Làm gọn responsive ExamShell trên màn hình vừa/nhỏ */
+@media (max-width: 960px) {
+  #examShell .inspera-top-left { gap: 14px !important; }
+  #examShell #insperaExamTitle { max-width: 150px !important; }
+  #examShell .ielts-header-status { display: none !important; }
+}
   </style>
 </head>
 <body>
@@ -4061,67 +5303,142 @@
     </div>
   </div>
 
-  <!-- 3. MINIMALIST INSPERA EXAM WORKSPACE -->
+  <!-- 3. OFFICIAL CD-IELTS EXAM WORKSPACE (IELTS ATLAS / INSPERA PAPER UI) -->
   <div id="examShell">
-    <div class="inspera-top">
+    <header class="inspera-top">
       <div class="inspera-top-left">
         <span class="inspera-brand-logo">IELTS</span>
-        <span id="insperaExamTitle" style="font-weight:700; color:#111827;">IELTS Assessment</span>
-        <span id="insperaCandidateTag" style="font-size:12px; color:#4b5563; font-weight:400;"></span>
-      </div>
-      
-      <!-- MINIMALIST CENTER TIMER & AUDIO -->
-      <div style="display:flex; align-items:center; gap:16px;">
-        <span class="inspera-timer" id="insperaTimer">60:00</span>
-
-        <div id="listeningAudioHeaderContainer" style="display: none; align-items: center; gap: 8px; background: #f3f4f6; padding: 3px 10px; border-radius: 3px; border: 1px solid #d1d5db;">
-          <span style="font-size: 11.5px; color: #111827; font-weight: 700;"><i class="fas fa-volume-up"></i> Audio</span>
-          <audio id="examAudioPlayer" controls preload="auto" style="height: 28px; width: 280px;"></audio>
-          <iframe id="examDriveAudioIframe" allow="autoplay" style="display:none; width: 310px; height: 36px; border: none; border-radius: 2px; background: #111827;"></iframe>
-          <a id="examAudioFallbackLink" href="#" target="_blank" style="font-size: 11px; color: #111827; font-weight: 700; text-decoration: none; display: none;" title="Open Audio"><i class="fas fa-external-link-alt"></i></a>
+        <div class="ielts-candidate-details">
+          <div class="ielts-candidate-row">
+            <span id="insperaCandidateTag">Candidate</span>
+            <span class="ielts-title-sep" aria-hidden="true">·</span>
+            <span id="insperaExamTitle">IELTS Assessment</span>
+          </div>
+          <div class="ielts-timer-row">
+            <span class="inspera-timer" id="insperaTimer">60:00</span>
+          </div>
         </div>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <select id="examFontSizeSelect" onchange="changeExamFontSize(this.value)" style="background:#fff; color:#111827; border:1px solid #9ca3af; padding:5px 8px; border-radius:3px; font-size:12px; font-weight:600;">
-          <option value="15px">Standard Text</option>
-          <option value="17px">Large Text</option>
-          <option value="19px">Extra Large</option>
-        </select>
-        <select id="examThemeSelect" onchange="changeExamTheme(this.value)" style="background:#fff; color:#111827; border:1px solid #9ca3af; padding:5px 8px; border-radius:3px; font-size:12px; font-weight:600;">
-          <option value="light">Black on White</option>
-          <option value="dark">White on Black</option>
-          <option value="yellow">Yellow on Black</option>
-        </select>
-        <button class="inspera-flat-btn teacher-item" id="btnToggleTeacherMode" onclick="toggleTeacherEditMode()">Edit Keys</button>
-        <button class="inspera-flat-btn" onclick="exitExamShell()">Exit</button>
-        <button class="inspera-flat-btn primary" id="btnSubmitExam" onclick="submitExam()">Submit</button>
+      <!-- LISTENING AUDIO BAR (ONLY SHOWN IN LISTENING MODE) -->
+      <div class="inspera-top-center">
+        <div id="listeningAudioHeaderContainer" style="display: none;">
+          <span class="ielts-audio-label"><i class="fas fa-volume-up"></i> Audio</span>
+          <audio id="examAudioPlayer" controls preload="auto"></audio>
+          <iframe id="examDriveAudioIframe" allow="autoplay" style="display:none; width: 300px; height: 34px; border: none; background: #111827;"></iframe>
+          <a id="examAudioFallbackLink" href="#" target="_blank" style="font-size: 11px; color: #111; font-weight: 700; text-decoration: none; display: none;" title="Open Audio"><i class="fas fa-external-link-alt"></i></a>
+        </div>
       </div>
+
+      <div class="inspera-top-right">
+        <button class="inspera-flat-btn teacher-item" id="btnToggleTeacherMode" onclick="toggleTeacherEditMode()" title="Chỉnh sửa đáp án trực tiếp">Edit Keys</button>
+        <div class="ielts-header-status" title="Connected" role="status" aria-label="Connected">
+          <svg class="ielts-header-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+          </svg>
+        </div>
+        <button type="button" class="ielts-header-btn" id="examExitTopBtn" onclick="exitExamShell()" title="Exit Exam Room" aria-label="Exit Exam Room">
+          <svg class="ielts-header-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+        <button type="button" class="ielts-header-btn" id="examOptionsBtn" onclick="toggleExamOptionsOverlay(true)" title="Options (Text size & Contrast)" aria-label="Options" aria-controls="examOptionsOverlay" aria-expanded="false">
+          <svg class="ielts-header-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- FULL-SCREEN OFFICIAL IELTS OPTIONS OVERLAY (MATCHING IELTS ATLAS) -->
+    <div id="examOptionsOverlay" role="dialog" aria-modal="true" aria-labelledby="examOptionsTitle" hidden>
+      <header class="ielts-options-header">
+        <h2 id="examOptionsTitle">Options</h2>
+        <button type="button" class="ielts-options-close" onclick="toggleExamOptionsOverlay(false)" aria-label="Close options">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <main class="ielts-options-content">
+        <div class="ielts-opt-section">
+          <h3 class="ielts-opt-title">Text size</h3>
+          <div class="ielts-opt-buttons" id="examFontOptGroup">
+            <button type="button" class="ielts-opt-btn" data-font="14px" onclick="selectExamFontOption('14px')">Small</button>
+            <button type="button" class="ielts-opt-btn active" data-font="16px" onclick="selectExamFontOption('16px')">Standard</button>
+            <button type="button" class="ielts-opt-btn" data-font="18px" onclick="selectExamFontOption('18px')">Large</button>
+            <button type="button" class="ielts-opt-btn" data-font="20px" onclick="selectExamFontOption('20px')">Extra Large</button>
+          </div>
+          <select id="examFontSizeSelect" onchange="changeExamFontSize(this.value)" style="display:none;">
+            <option value="14px">Small</option>
+            <option value="16px" selected>Standard Text</option>
+            <option value="18px">Large Text</option>
+            <option value="20px">Extra Large</option>
+          </select>
+        </div>
+
+        <div class="ielts-opt-section">
+          <h3 class="ielts-opt-title">Contrast</h3>
+          <div class="ielts-opt-buttons" id="examThemeOptGroup">
+            <button type="button" class="ielts-opt-btn active" data-theme="light" onclick="selectExamThemeOption('light')">Black on white</button>
+            <button type="button" class="ielts-opt-btn" data-theme="dark" onclick="selectExamThemeOption('dark')">White on black</button>
+            <button type="button" class="ielts-opt-btn" data-theme="yellow" onclick="selectExamThemeOption('yellow')">Yellow on black</button>
+          </div>
+          <select id="examThemeSelect" onchange="changeExamTheme(this.value)" style="display:none;">
+            <option value="light" selected>Black on White</option>
+            <option value="dark">White on Black</option>
+            <option value="yellow">Yellow on Black</option>
+          </select>
+        </div>
+
+        <div class="ielts-opt-section">
+          <h3 class="ielts-opt-title">Highlights &amp; Notes</h3>
+          <p class="ielts-opt-hint">Select any text in the passage or questions to highlight or add a note.</p>
+          <div class="ielts-opt-buttons">
+            <button type="button" class="ielts-opt-btn" onclick="if(typeof clearAllExamHighlightsSafe==='function'){clearAllExamHighlightsSafe();} toggleExamOptionsOverlay(false);">Clear all highlights</button>
+          </div>
+        </div>
+
+        <div class="ielts-opt-section">
+          <h3 class="ielts-opt-title">Test actions</h3>
+          <div class="ielts-opt-buttons">
+            <button type="button" class="ielts-opt-btn primary" id="btnSubmitExam" onclick="toggleExamOptionsOverlay(false); submitExam();">Submit test</button>
+            <button type="button" class="ielts-opt-btn" onclick="toggleExamOptionsOverlay(false); exitExamShell();">Exit exam room</button>
+          </div>
+        </div>
+      </main>
     </div>
 
     <div class="inspera-instruction-banner" id="insperaInstructionBanner">
       <span id="insperaPartInstructionText"><b>Part 1</b> &nbsp; Read the text and answer the questions.</span>
-      <span style="font-size:12px; color:#4b5563;">Select text to highlight</span>
     </div>
 
-    <div class="inspera-part-tabs" id="insperaPartTabs"></div>
+    <div class="inspera-part-tabs" id="insperaPartTabs" style="display:none !important;"></div>
 
     <div class="inspera-workspace" id="insperaSplitBox">
       <div class="passage-col" id="insperaLeftPane"></div>
-      <div class="resizer-bar" id="insperaResizer"></div>
+      <div class="resizer-bar" id="insperaResizer" role="separator" aria-orientation="vertical" aria-label="Resize passage and questions"></div>
       <div class="questions-col" id="insperaRightPane"></div>
     </div>
 
-    <div id="selectionTooltip">
-      <button class="btn-hl-yellow" onclick="applyUserHighlight()">Highlight</button>
-      <button onclick="removeUserHighlight()">Clear</button>
-    </div>
-
     <div class="progress-container">
-      <span style="font-size: 12px; font-weight: 700; color: #111827;" id="footerSectionLabel">Part 1</span>
+      <span id="footerSectionLabel" style="display:none;">Part 1</span>
       <div class="progress-items" id="insperaFooterList"></div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <button class="inspera-flat-btn primary" id="btnSubmitBottom" onclick="submitExam()">Finish Test ✓</button>
+      <div class="ielts-footer-right">
+        <button type="button" class="ielts-footer-exit-btn" id="btnReviewExitBottom" onclick="exitExamShell()" style="display:none;">Exit Review</button>
+        <button type="button" class="ielts-submit-square-btn" id="btnSubmitBottom" onclick="submitExam()" title="Submit test" aria-label="Submit test">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
       </div>
     </div>
   </div>
@@ -4685,31 +6002,6 @@
   </div>
 </div>
 
-<!-- POPUP NỔI KHI BÔI ĐEN VĂN BẢN TRONG BÀI THI (HIGHLIGHT 2 MÀU) -->
-<div id="floatingDualHighlighter">
-  <button type="button" class="hl-swatch-btn" style="background:#fef9c3; color:#854d0e; border:1px solid #fde047;" onmousedown="applyUserTextHighlight('yellow', event)">
-    🟡 Keyword
-  </button>
-  <button type="button" class="hl-swatch-btn" style="background:#dcfce7; color:#166534; border:1px solid #86efac;" onmousedown="applyUserTextHighlight('green', event)">
-    🟢 Evidence
-  </button>
-  <button type="button" class="hl-swatch-btn" style="background:#f1f5f9; color:#475569; border:1px solid #cbd5e1;" onmousedown="clearSelectedHighlights(event)">
-    ✕ Xóa màu
-  </button>
-</div>
-
-<!-- MODAL 2: SỔ TAY LỖI SAI CÁ NHÂN (MISTAKE BANK & MINI QUIZ ÔN LẠI CÂU SAI) -->
-<div class="modal-overlay" id="mistakeBankModal" style="z-index: 97500;">
-  <div class="modal-window" style="width: 820px; max-height: 90vh;">
-    <div class="modal-header" style="background:#1f3d32; color:#faf8f2;">
-      <span id="mistakeBankModalTitle">📕 Sổ Tay Lỗi Sai Cá Nhân (Personal Mistake Bank)</span>
-      <button class="btn btn-secondary" onclick="closeModal('mistakeBankModal')">✕ Đóng</button>
-    </div>
-    <div class="modal-body" id="mistakeBankModalBody" style="padding: 22px; overflow-y: auto;"></div>
-    <div class="modal-footer" id="mistakeBankModalFooter" style="justify-content: space-between;"></div>
-  </div>
-</div>
-
 <!-- MODAL VIẾT LẠI BẢN SỬA WRITING (WRITING REWRITE V2 WORKSPACE) -->
 <div class="modal-overlay" id="writingRewriteModal" style="z-index: 98000;">
   <div class="modal-window" style="width: 1060px; max-height: 92vh;">
@@ -4734,10 +6026,54 @@
   <img id="rewriteChartZoomImg" src="" alt="Task 1 Chart" style="max-width:94vw; max-height:90vh; background:#ffffff; padding:12px; border-radius:12px; box-shadow:0 15px 40px rgba(0,0,0,0.4);">
 </div>
 
-<!-- NÚT MŨI TÊN CHUYỂN CÂU NHANH ← → -->
+<!-- NÚT MŨI TÊN CHUYỂN CÂU NHANH ← → (IELTS ATLAS FLOATING NAV STYLE) -->
 <div class="mate-floating-prev-next" id="matePrevNextBox">
-  <button type="button" class="mate-nav-arrow-btn" onclick="stepExamQuestionByDelta(-1)" title="Câu trước (Previous Question)">←</button>
-  <button type="button" class="mate-nav-arrow-btn next-dark" onclick="stepExamQuestionByDelta(1)" title="Câu kế tiếp (Next Question)">→</button>
+  <button type="button" class="mate-nav-arrow-btn" onclick="stepExamQuestionByDelta(-1)" title="Câu trước (Previous Question)" aria-label="Previous question">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="19" y1="12" x2="5" y2="12"></line>
+      <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+  </button>
+  <button type="button" class="mate-nav-arrow-btn next-dark" onclick="stepExamQuestionByDelta(1)" title="Câu kế tiếp (Next Question)" aria-label="Next question">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+      <polyline points="12 5 19 12 12 19"></polyline>
+    </svg>
+  </button>
+</div>
+
+<!-- MODAL QUẢN LÝ ĐỀ MỚI THI & FORECAST TRANG CHỦ (TEACHER / ADMIN) -->
+<div class="modal-overlay" id="forecastManagerModal" style="z-index: 98400;">
+  <div class="modal-window" style="width: 860px; max-width: 95vw; max-height: 90vh;">
+    <div class="modal-header" style="background:#1f3d32; color:#fff;">
+      <span>📌 Quản Lý Đề Mới Thi &amp; Forecast Trang Chủ</span>
+      <button class="btn btn-secondary" onclick="closeModal('forecastManagerModal')">✕ Đóng</button>
+    </div>
+    <div class="modal-body" style="padding: 18px 20px; display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div class="fc-mgr-tabs" id="fcMgrSkillTabs">
+          <button type="button" class="fc-mgr-tab active" data-skill="all" onclick="setForecastMgrSkill('all')">Tất cả</button>
+          <button type="button" class="fc-mgr-tab" data-skill="reading" onclick="setForecastMgrSkill('reading')">📖 Reading</button>
+          <button type="button" class="fc-mgr-tab" data-skill="listening" onclick="setForecastMgrSkill('listening')">🎧 Listening</button>
+          <button type="button" class="fc-mgr-tab" data-skill="writing" onclick="setForecastMgrSkill('writing')">✍️ Writing Forecast</button>
+          <button type="button" class="fc-mgr-tab" data-skill="selected" onclick="setForecastMgrSkill('selected')">✅ Đang chọn (<span id="fcMgrSelectedCount">0</span>)</button>
+        </div>
+        <input type="text" id="fcMgrSearchInput" class="form-input" style="max-width:260px; padding:7px 11px; font-size:13px;" placeholder="🔍 Tìm tên đề hoặc chủ đề..." oninput="renderForecastManagerList()">
+      </div>
+      <div style="font-size:12.5px; color:#475569; background:#f4f5f0; border:1px solid #d8e0d5; border-radius:10px; padding:9px 13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span>Tick chọn các đề anh muốn hiện ở mục <b>Đề Mới Thi &amp; Forecast</b> ngoài trang chủ (không giới hạn số lượng). Có thể gắn nhãn <b>🔥 Forecast</b> hoặc <b>🆕 Mới Thi</b> cho từng đề.</span>
+        <button type="button" class="btn btn-secondary" style="padding:4px 10px; font-size:11.5px;" onclick="clearAllForecastSelection()">Bỏ chọn tất cả</button>
+      </div>
+      <div id="fcMgrListContainer" style="max-height: 430px; overflow-y: auto; display:flex; flex-direction:column; gap:8px; padding-right:4px;"></div>
+    </div>
+    <div class="modal-footer" style="justify-content: space-between; align-items:center;">
+      <span id="fcMgrSummaryText" style="font-size:12.5px; font-weight:700; color:#2d4a3e;">Đã chọn 0 đề</span>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary" onclick="closeModal('forecastManagerModal')">Hủy</button>
+        <button class="btn btn-emerald" onclick="saveForecastManagerSelection()">💾 Lưu &amp; Hiển Thị Lên Trang Chủ</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL TẠO BỘ ĐỀ THI THỬ 3 KỸ NĂNG GIAO CHO LỚP (DÀNH CHO GIÁO VIÊN) -->

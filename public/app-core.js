@@ -615,17 +615,18 @@ Return your evaluation in JSON format with two fields:
 
     /* DASHBOARD CONTROLLER */
     function switchDashTab(tab) {
-      document.querySelectorAll('.dash-tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.dash-pane').forEach(p => p.style.display = 'none');
-      
-      const targetBtn = document.getElementById('tabbtn-' + tab);
-      const targetPane = document.getElementById('tab-' + tab);
-      if (targetBtn) targetBtn.classList.add('active');
-      if (targetPane) targetPane.style.display = 'block';
+    document.querySelectorAll('.dash-tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.dash-pane').forEach(p => p.style.display = 'none');
 
-      renderDashboard();
+    const targetBtn = document.getElementById('tabbtn-' + tab);
+    const targetPane = document.getElementById('tab-' + tab);
+    if (targetBtn) targetBtn.classList.add('active');
+    if (targetPane) targetPane.style.display = 'block';
+
+    if (tab === 'home') {
+        renderDashboard();
     }
-
+}
     function getVisibleExams(examList) {
       if (!activeUser) return [];
       if (activeUser.role === 'teacher') return examList || [];
@@ -1992,8 +1993,13 @@ Return your evaluation in JSON format with two fields:
     function startTimer() {
       clearInterval(examTimer);
       const timerEl = document.getElementById('insperaTimer');
+      if (timerEl) timerEl.classList.remove('is-low');
       examTimer = setInterval(() => {
-        if (isReviewMode) { timerEl.textContent = 'REVIEW MODE'; return; }
+        if (isReviewMode) {
+          timerEl.textContent = 'REVIEW MODE';
+          timerEl.classList.remove('is-low');
+          return;
+        }
         if (secondsRemaining <= 0) {
           clearInterval(examTimer);
           alert('Time has expired! Submitting your exam automatically.');
@@ -2003,7 +2009,8 @@ Return your evaluation in JSON format with two fields:
         secondsRemaining--;
         const m = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
         const s = String(secondsRemaining % 60).padStart(2, '0');
-        timerEl.textContent = `${m}:${s}`;
+        timerEl.textContent = `${m}:${s} remaining`;
+        timerEl.classList.toggle('is-low', secondsRemaining <= 300);
       }, 1000);
     }
 
@@ -9097,54 +9104,16 @@ function applyMatchaEditorialLogin() {
 
     topGoalHwContainer.innerHTML = hwBannerHtml + goalCardHtml;
 
-    // 10.2. KỆ ĐỀ MỚI & ĐỀ HOT TUẦN NÀY
+    // 10.2. KỆ ĐỀ MỚI THI & FORECAST (KHÔNG GIỚI HẠN SỐ ĐỀ - GIÁO VIÊN TỰ CHỌN)
     let showcaseBox = document.getElementById('homeHotNewShowcaseBox');
     if (!showcaseBox) {
       showcaseBox = document.createElement('div');
       showcaseBox.id = 'homeHotNewShowcaseBox';
       topGoalHwContainer.insertAdjacentElement('afterend', showcaseBox);
     }
-
-    const allExams = [
-      ...getVisibleExams(db.readingExams || []).map(e => ({ ...e, skill: 'reading', skillLabel: '📖 Reading' })),
-      ...getVisibleExams(db.listeningExams || []).map(e => ({ ...e, skill: 'listening', skillLabel: '🎧 Listening' })),
-      ...getVisibleExams(db.writingExams || []).map(e => ({ ...e, skill: 'writing', skillLabel: '✍️ Writing' }))
-    ];
-    const newestExams = allExams.slice().sort((a, b) => getExamTimestamp(b) - getExamTimestamp(a)).slice(0, 2);
-    const popularExams = allExams.slice().sort((a, b) => getExamSubmissionCount(b.id, b.title) - getExamSubmissionCount(a.id, a.title)).slice(0, 2);
-    const featured = [];
-    [...newestExams, ...popularExams].forEach(item => {
-      if (item && !featured.some(x => x.id === item.id)) featured.push(item);
-    });
-
-    showcaseBox.innerHTML = `
-      <div class="hot-new-showcase">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div style="font-size:15.5px; font-weight:800; color:#064e3b;">🔥 Đề Thi Mới Cập Nhật & Đề HOT Tuần Này</div>
-          <span style="font-size:12px; color:#047857; font-weight:700;">Chọn đề để bắt đầu ở Exam Mode hoặc Practice Mode</span>
-        </div>
-        <div class="hot-new-grid">
-          ${featured.slice(0, 4).map((ex, i) => {
-            const subCount = getExamSubmissionCount(ex.id, ex.title);
-            const lastSub = getLatestUserSubmissionForExam(ex.id, ex.title);
-            return `
-              <div class="hot-exam-card">
-                <div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                    <span style="font-size:11.5px; font-weight:800; color:#059669; background:#ecfdf5; padding:2px 8px; border-radius:6px;">${ex.skillLabel}</span>
-                    <span style="font-size:11px; font-weight:800; color:${i < 2 ? '#dc2626' : '#047857'};">${i < 2 ? '🆕 ĐỀ MỚI' : `🔥 HOT (${subCount} lượt)`}</span>
-                  </div>
-                  <div style="font-weight:800; font-size:14px; color:#0f172a; line-height:1.4; margin-bottom:4px;">${ex.title}</div>
-                  <div style="font-size:12px; color:#64748b;">⏱️ ${ex.duration} mins ${ex.topic ? `• 🏷️ ${ex.topic}` : ''}</div>
-                  ${lastSub ? `<div style="margin-top:6px; font-size:11.5px; font-weight:800; color:#059669;">✓ Điểm gần nhất: ${lastSub.score} (${lastSub.band})</div>` : ''}
-                </div>
-                <button class="btn btn-emerald" style="width:100%; padding:7px 12px; font-size:12.5px;" onclick="openModeSelectBeforeLaunch('${ex.skill}', '${ex.id}')">⚡ Làm Ngay</button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
+    if (typeof window.renderHomeForecastShowcase === 'function') {
+      window.renderHomeForecastShowcase();
+    }
 
     // 10.3. KHỐI PHÂN TÍCH DẠNG BÀI & 10 TỪ CẦN ÔN HÔM NAY
     let analyticsRow = document.getElementById('homeSkillAnalyticsAndDrillRow');
