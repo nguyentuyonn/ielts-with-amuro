@@ -4040,33 +4040,40 @@ function applyCleanHomeDisplayRules() {
         st && !_v15IsTeacher(st) && (now - (st.lastSeen || 0)) < 180000
       );
 
+      const quickMiniActions = `
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="home-quick-mini-btn" onclick="openDailyGoalConfigModal()" title="Thiết lập mục tiêu học tập hôm nay">🎯 Mục tiêu ngày</button>
+          <button type="button" class="home-quick-mini-btn" onclick="openDailyVocabDrillModal(false)" title="Ôn nhanh 10 từ vựng trọng tâm">🧠 Ôn 10 từ</button>
+        </div>
+      `;
+
       if (onlineStudents.length === 0) {
         banner.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
-            <div style="display:flex; align-items:center; gap:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
               <span class="online-pulse-dot" style="background:#94a3b8; box-shadow:none;"></span>
-              <span style="font-weight:800; font-size:13.5px; color:#334155;">🟢 Học sinh đang Online (0):</span>
-              <span style="font-size:13px; color:#64748b;">Hiện chưa có học sinh nào đang trực tuyến.</span>
+              <span style="font-weight:700; font-size:13px; color:#334155;">Online (0)</span>
+              <span style="font-size:12.5px; color:#64748b;">Chưa có học sinh trực tuyến</span>
             </div>
-            <button type="button" class="btn btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="openStreakAndTrendModal()">🔥 Xem BXH Streak Lớp</button>
+            ${quickMiniActions}
           </div>
         `;
       } else {
         banner.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-weight:800; font-size:13.5px; color:#065f46; margin-right:4px;">
-                🟢 Học sinh đang Online (${onlineStudents.length}):
+              <span style="font-weight:800; font-size:13px; color:#2d4a3e; margin-right:2px;">
+                🟢 Online (${onlineStudents.length}):
               </span>
               ${onlineStudents.map(st => `
                 <div class="online-user-pill" title="${st.className || 'Học viên'}">
                   <span class="online-pulse-dot"></span>
                   <span>${st.name}${st.isPro ? ' 👑' : ''}</span>
-                  <span style="font-weight:500; color:#047857; font-size:11.5px;">• ${st.activity || 'Đang ở Dashboard'}</span>
+                  <span style="font-weight:500; color:#2d4a3e; font-size:11.5px;">• ${st.activity || 'Dashboard'}</span>
                 </div>
               `).join('')}
             </div>
-            <button type="button" class="btn btn-secondary" style="padding:5px 12px; font-size:12px;" onclick="openStreakAndTrendModal()">🔥 BXH Streak</button>
+            ${quickMiniActions}
           </div>
         `;
       }
@@ -5204,13 +5211,8 @@ function formatSmartFeedbackHtml(rawText) {
         '<div id="homeAssignmentsListContainer">' +
           (!activeList.length ? 
             '<div class="asg-empty-box">' +
-              '<div style="font-size:32px; margin-bottom:8px;">🎉</div>' +
-              '<div style="font-size:16px; font-weight:800; color:#0f172a;">' + (currentHomeAsgTab === 'todo' ? 'Bạn đã hoàn thành hết bài tập được giao!' : 'Chưa có bài tập nào hoàn thành.') + '</div>' +
-              '<div style="font-size:13px; color:#64748b; margin-top:4px; margin-bottom:16px;">Tự luyện thêm trong thư viện để nâng Band điểm nhé!</div>' +
-              '<div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">' +
-                '<button class="btn btn-emerald" onclick="switchDashTab(\'reading\')">📖 Reading</button>' +
-                '<button class="btn btn-secondary" onclick="switchDashTab(\'listening\')">🎧 Listening</button>' +
-                '<button class="btn btn-secondary" onclick="switchDashTab(\'writing\')">✍️ Writing</button>' +
+              '<div style="font-size:13.5px; color:#5c7065; font-weight:600;">' +
+                (currentHomeAsgTab === 'todo' ? '✅ Hiện không có bài tập nào chưa hoàn thành.' : 'Chưa có bài tập nào hoàn thành.') +
               '</div>' +
             '</div>' :
             activeList.map(function(a) {
@@ -5531,11 +5533,18 @@ function formatSmartFeedbackHtml(rawText) {
     if (!showcaseBox) {
       showcaseBox = document.createElement('div');
       showcaseBox.id = 'homeHotNewShowcaseBox';
-      const topGoal = document.getElementById('homeDailyGoalAndHomeworkContainer');
-      const heroBanner = homeTab.querySelector('.home-hero-banner');
-      if (topGoal) topGoal.insertAdjacentElement('afterend', showcaseBox);
-      else if (heroBanner) heroBanner.insertAdjacentElement('afterend', showcaseBox);
-      else homeTab.insertBefore(showcaseBox, homeTab.firstChild);
+    }
+    const analyticsRowEl = document.getElementById('homeSkillAnalyticsAndDrillRow');
+    const topGoal = document.getElementById('homeDailyGoalAndHomeworkContainer');
+    const heroBanner = homeTab.querySelector('.home-hero-banner');
+    if (analyticsRowEl && analyticsRowEl.parentNode === homeTab) {
+      analyticsRowEl.insertAdjacentElement('afterend', showcaseBox);
+    } else if (topGoal && topGoal.parentNode === homeTab) {
+      topGoal.insertAdjacentElement('afterend', showcaseBox);
+    } else if (heroBanner && heroBanner.parentNode === homeTab) {
+      heroBanner.insertAdjacentElement('afterend', showcaseBox);
+    } else if (!showcaseBox.parentNode) {
+      homeTab.insertBefore(showcaseBox, homeTab.firstChild);
     }
 
     const isTeacher = activeUser.role === 'teacher';

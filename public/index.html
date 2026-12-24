@@ -4936,31 +4936,89 @@
 /* ============================================================================
    DECLUTTERED DASHBOARD & CLEANUP OF REDUNDANT WIDGETS
    ============================================================================ */
-/* Ẩn khung Chat nổi Study Lounge gây rối mắt */
+/* 1. Ẩn khung Chat nổi Study Lounge gây rối mắt */
 #loungeChatLauncher,
 #loungeChatWindow {
   display: none !important;
 }
 
-/* Thu gọn Hero Banner trang chủ để nhường diện tích cho Đề Mới Thi & Forecast */
-.home-hero-banner {
-  padding: 16px 22px !important;
-  margin-bottom: 16px !important;
+/* 2. Thanh điều hướng gọn gàng hơn (bỏ nút + Giao bài tập bị trùng, giảm khoảng thừa) */
+.dash-tabs {
+  padding: 6px 8px !important;
+  gap: 4px !important;
+  margin-bottom: 14px !important;
 }
-.home-hero-title {
-  font-size: 24px !important;
-  margin-bottom: 2px !important;
+.dash-tab-btn {
+  padding: 7px 11px !important;
+  font-size: 12.5px !important;
+  white-space: nowrap !important;
 }
-.home-hero-sub {
-  font-size: 13px !important;
+#tabbtn-assign-hw {
+  display: none !important;
 }
 
-/* Bỏ cột Live Study Feed trùng lặp với bảng Recent Submissions bên dưới */
+/* 3. Bỏ Hero Banner marketing rườm rà & 2 thẻ Mục tiêu/Drill 10 từ quá to trên Home (đã gom gọn thành nút mini trên thanh trạng thái) */
+.home-hero-banner,
+#homeDailyGoalAndHomeworkContainer .home-top-action-grid {
+  display: none !important;
+}
+#homeDailyGoalAndHomeworkContainer:empty {
+  display: none !important;
+}
+
+/* 4. Làm dịu thanh Online Monitor thành dải 1 dòng tinh tế, bỏ viền xanh chói */
+#liveStudentOnlineBannerV15 {
+  background: #fcfcfa !important;
+  border: 1px solid #d8e0d5 !important;
+  border-radius: 12px !important;
+  padding: 8px 14px !important;
+  margin-bottom: 14px !important;
+  box-shadow: none !important;
+}
+.home-quick-mini-btn {
+  background: #f4f5f0;
+  border: 1px solid #cfd8cb;
+  color: #2d4a3e;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.home-quick-mini-btn:hover {
+  background: #e7ece4;
+  border-color: #9ab0a1;
+}
+
+/* 5. Giữ lại & cân đối 2 cột: [Phân tích dạng bài] + [Bảng đề học sinh mới làm] */
 #homeSkillAnalyticsAndDrillRow.home-analytics-feed-grid {
-  display: block !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1.15fr !important;
+  gap: 16px !important;
+  margin-bottom: 16px !important;
+  align-items: start !important;
+}
+@media (max-width: 1024px) {
+  #homeSkillAnalyticsAndDrillRow.home-analytics-feed-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 #homeSkillAnalyticsAndDrillRow.home-analytics-feed-grid > .card:nth-child(2) {
-  display: none !important;
+  display: block !important;
+}
+
+/* 6. Làm gọn hộp My Assignments khi trống */
+.asg-empty-box {
+  padding: 16px 18px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: left !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
 }
 
 /* Làm gọn responsive ExamShell trên màn hình vừa/nhỏ */

@@ -3941,15 +3941,7 @@ saveWritingExam = async function() {
             </div>
             <button class="btn btn-emerald" style="background:#d97706;" onclick="triggerVocabMilestoneQuiz(${st.milestoneNum})">🎯 Làm Quiz Mở Khóa Ngay</button>
           </div>
-        ` : (st.isPro && rDone >= 5 ? `
-          <div class="milestone-banner" style="background:linear-gradient(135deg,#ecfdf5,#eff6ff); border-color:#10b981;">
-            <div>
-              <div style="font-weight:800; font-size:15px; color:#065f46;">👑 Đặc quyền Học sinh PRO: Được lựa chọn không cần làm Vocab Quiz!</div>
-              <div style="font-size:13px; color:#047857; margin-top:4px;">Tài khoản PRO của bạn có thể làm tiếp mọi đề Reading không bị khóa, hoặc tự chọn bấm bên phải để AI tạo đề Vocab Quiz 40 câu ôn tập từ 5 bài vừa làm.</div>
-            </div>
-            <button class="btn btn-emerald" onclick="triggerVocabMilestoneQuiz(${st.milestoneNum || 5})">🤖 Tự Chọn Làm Vocab Quiz (AI)</button>
-          </div>
-        ` : '')}
+        ` : ''}
         <div class="skill-progress-grid">
           <div class="skill-progress-card">
             <div class="skill-progress-header">
@@ -11675,7 +11667,13 @@ function applyMatchaEditorialLogin() {
       }
     });
 
-    // 2.2. Cập nhật lại cột phải của analyticsRow để chỉ hiện đúng 5 bài mới nhất của HỌC SINH (không có tên Amuro)
+    // 2.2. Đưa khối [Phân tích dạng bài + Nhật Ký Học Tập Trực Tiếp] lên ngay đầu trang (trên kệ Forecast) & KHÔNG hiển thị điểm số công khai
+    if (analyticsRow) {
+      const showcaseBox = document.getElementById('homeHotNewShowcaseBox');
+      if (showcaseBox && showcaseBox.parentNode === homeTab) {
+        homeTab.insertBefore(analyticsRow, showcaseBox);
+      }
+    }
     if (analyticsRow && analyticsRow.children.length >= 2) {
       const feedCol = analyticsRow.children[1];
       const studentOnlyRecents = (db.results || [])
@@ -11686,23 +11684,23 @@ function applyMatchaEditorialLogin() {
       feedCol.innerHTML = `
         <div class="card-title" style="margin-bottom:10px;">
           <span>⚡ Nhật Ký Học Tập Trực Tiếp</span>
-          <span style="font-size:11px; color:#64748b; font-weight:600;">5 hoạt động học viên mới nhất</span>
+          <span style="font-size:11px; color:#5c7065; font-weight:600;">5 hoạt động mới nhất</span>
         </div>
         <div style="display:flex; flex-direction:column; gap:7px;">
-          ${!studentOnlyRecents.length ? `<div style="color:#94a3b8; font-size:12.5px; padding:12px;">Chưa có hoạt động mới từ học viên.</div>` : studentOnlyRecents.map(r => {
+          ${!studentOnlyRecents.length ? `<div style="color:#64748b; font-size:12.5px; padding:12px; text-align:center;">Chưa có hoạt động mới từ học viên.</div>` : studentOnlyRecents.map(r => {
             const sk = detectResultSkillType(r);
             const badge = sk === 'listening'
-              ? `<span style="background:#e0f2fe; color:#0369a1; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700;">🎧 Listening</span>`
+              ? `<span style="background:#e8eef5; color:#3b5978; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; flex-shrink:0;">🎧 Listening</span>`
               : (sk === 'writing'
-                ? `<span style="background:#fef3c7; color:#b45309; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700;">✍️ Writing</span>`
-                : `<span style="background:#dcfce7; color:#15803d; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700;">📖 Reading</span>`);
+                ? `<span style="background:#f5ebe1; color:#8f5322; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; flex-shrink:0;">✍️ Writing</span>`
+                : `<span style="background:#e6efe9; color:#2d4a3e; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; flex-shrink:0;">📖 Reading</span>`);
             return `
-              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px; padding:8px 12px; font-size:12.5px; display:flex; align-items:center; gap:6px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">
-                <span style="color:#10b981; font-size:10px;">●</span>
-                <b>${r.userName}</b>
-                <span style="color:#64748b;">hoàn thành</span>
+              <div style="background:#f7f8f5; border:1px solid #e2e8df; border-radius:9px; padding:8px 12px; font-size:12.5px; display:flex; align-items:center; gap:6px; overflow:hidden; white-space:nowrap;">
+                <span style="color:#2d4a3e; font-size:9px; flex-shrink:0;">●</span>
+                <b style="color:#1f2e27; flex-shrink:0;">${r.userName || 'Học viên'}</b>
+                <span style="color:#64748b; flex-shrink:0;">hoàn thành</span>
                 ${badge}
-                <b style="color:#064e3b; overflow:hidden; text-overflow:ellipsis;">${r.examTitle}</b>
+                <b style="color:#2d4a3e; overflow:hidden; text-overflow:ellipsis;" title="${String(r.examTitle || '').replace(/"/g, '&quot;')}">${r.examTitle || ''}</b>
               </div>
             `;
           }).join('')}
